@@ -8,10 +8,13 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import { Stack } from '@mui/system';
 import { TiDeleteOutline } from "react-icons/ti";
+import { duration } from '@mui/material';
+import { addResumeAPI } from '../services/allAPIs';
 
 const steps = ['Basic Information', 'Contact Details', 'Education details', 'Work Experience', 'Skills', 'Review & Submit'];
 
-function Steps() {
+function Steps({formData,setFormData}) {
+console.log(formData);
 
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed, setCompleted] = React.useState({});
@@ -69,9 +72,10 @@ function Steps() {
             Personal Details
           </Typography>
           <Stack direction="column" spacing={2} sx={{ padding: '20px' }} >
-            <TextField id="outlined-basic" label="Full Name" variant="outlined" />
-            <TextField id="outlined-basic" label="Job Title" variant="outlined" />
-            <TextField id="outlined-basic" label="Location" variant="outlined" />
+      
+            <TextField onChange={(e)=>setFormData({...formData,personalDetails:{...formData.personalDetails,fullName:e.target.value}})} id="outlined-basic" label="Full Name" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,personalDetails:{...formData.personalDetails,jobTitle:e.target.value}})}  id="outlined-basic" label="Job Title" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,personalDetails:{...formData.personalDetails,location:e.target.value}})} id="outlined-basic" label="Location" variant="outlined" />
           </Stack>
         </Box>
       )
@@ -82,11 +86,11 @@ function Steps() {
             Contact Details
           </Typography>
           <Stack direction="column" spacing={2} sx={{ padding: '20px' }} >
-            <TextField id="outlined-basic" label="Email" variant="outlined" />
-            <TextField id="outlined-basic" label="Phone Number" variant="outlined" />
-            <TextField id="outlined-basic" label="Github Link" variant="outlined" />
-            <TextField id="outlined-basic" label="LinkedIn Link" variant="outlined" />
-            <TextField id="outlined-basic" label="Portfolio Link" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,contactDetails:{...formData.contactDetails,email:e.target.value}})} id="outlined-basic" label="Email" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,contactDetails:{...formData.contactDetails,phoneNumber:e.target.value}})} id="outlined-basic" label="Phone Number" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,contactDetails:{...formData.contactDetails,github:e.target.value}})} id="outlined-basic" label="Github Link" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,contactDetails:{...formData.contactDetails,linkedIn:e.target.value}})} id="outlined-basic" label="LinkedIn Link" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,contactDetails:{...formData.contactDetails,portfolio:e.target.value}})} id="outlined-basic" label="Portfolio Link" variant="outlined" />
           </Stack>
         </Box>
       )
@@ -97,10 +101,10 @@ function Steps() {
             Education Details
           </Typography>
           <Stack direction="column" spacing={2} sx={{ padding: '20px' }} >
-            <TextField id="outlined-basic" label="Course Name" variant="outlined" />
-            <TextField id="outlined-basic" label="College" variant="outlined" />
-            <TextField id="outlined-basic" label="University" variant="outlined" />
-            <TextField id="outlined-basic" label="Year of Passout" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,educationDetails:{...formData.educationDetails,course:e.target.value}})} id="outlined-basic" label="Course Name" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,educationDetails:{...formData.educationDetails,college:e.target.value}})}  id="outlined-basic" label="College" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,educationDetails:{...formData.educationDetails,university:e.target.value}})}  id="outlined-basic" label="University" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,educationDetails:{...formData.educationDetails,year:e.target.value}})}  id="outlined-basic" label="Year of Passout" variant="outlined" />
           </Stack>
         </Box>
       )
@@ -111,10 +115,10 @@ function Steps() {
             Professional Details
           </Typography>
           <Stack direction="column" spacing={2} sx={{ padding: '20px' }} >
-            <TextField id="outlined-basic" label="Job or Internship" variant="outlined" />
-            <TextField id="outlined-basic" label="Company name" variant="outlined" />
-            <TextField id="outlined-basic" label="Location" variant="outlined" />
-            <TextField id="outlined-basic" label="Duration" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,professionalDetails:{...formData.professionalDetails,job:e.target.value}})}  id="outlined-basic" label="Job or Internship" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,professionalDetails:{...formData.professionalDetails,company:e.target.value}})}   id="outlined-basic" label="Company name" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,professionalDetails:{...formData.professionalDetails,location:e.target.value}})}   id="outlined-basic" label="Location" variant="outlined" />
+            <TextField onChange={(e)=>setFormData({...formData,professionalDetails:{...formData.professionalDetails,duration:e.target.value}})}   id="outlined-basic" label="Duration" variant="outlined" />
           </Stack>
         </Box>
       )
@@ -163,6 +167,7 @@ function Steps() {
           </Typography>
           <Stack direction="column" spacing={2} sx={{ padding: '20px' }} >
             <TextField
+            onChange={(e)=>setFormData({...formData,summary:e.target.value})}  
               id="outlined-multiline-static"
               label="Multiline"
               multiline
@@ -178,6 +183,18 @@ function Steps() {
 
 
     }
+  }
+
+  const handleAddResume=async()=>{
+      try{
+            const response = await addResumeAPI(formData)
+            console.log(response);
+            
+      }
+      catch(err){
+        console.log(err);
+        
+      }
   }
 
   return (
@@ -230,7 +247,7 @@ function Steps() {
                   ) : (
                     <div >
                       {activeStep === steps.length - 1
-                        ? <Button onClick={handleNext} sx={{ mr: 1 }}>
+                        ? <Button onClick={handleAddResume} sx={{ mr: 1 }}>
                           Finish
                         </Button>
                         : <Button onClick={handleNext} sx={{ mr: 1 }}>
